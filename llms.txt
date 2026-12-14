@@ -1,0 +1,18 @@
+# nex-mirror
+
+> Mirror any website into a clean Next.js app with your AI coding agent:
+> recon, design-token extraction, section-by-section rebuild, and a visual
+> diff loop that scores similarity per section until it passes.
+
+- Repo: https://github.com/scorpioboyznex/nex-mirror
+- Workflow for agents: AGENTS.md (canonical, one source for Claude Code,
+  Cursor, Codex)
+- Design tokens: src/tokens/design-tokens.json (validated by
+  `npm run check:tokens`, including WCAG AA contrast)
+- Visual diff: `npm run shots -- <target.png> <mirror.png> [threshold]`
+- Client rebrand mode: swap the token file + content, keep the layout.
+- Guardrail: mirror layout and tokens only; never copy the target's text,
+  photos, logos or brand assets.
+- License: MIT, Scorpio Boyz Nex. Inspired by
+  JCodesMore/ai-website-cloner-template (MIT); implementation rewritten
+  clean-room.

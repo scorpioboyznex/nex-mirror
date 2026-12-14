@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --mirror-bg: #050810;
+  --mirror-surface: #0a1120;
+  --mirror-text: #e8f4ff;
+  --mirror-muted: #8fb3d9;
+  --mirror-accent: #00d4ff;
+  --mirror-accent2: #ff2ea6;
+  --mirror-radius-card: 16px;
+  --mirror-section: 96px;
+}
+
+body {
+  background: var(--mirror-bg);
+  color: var(--mirror-text);
+  font-family: system-ui, sans-serif;
+}

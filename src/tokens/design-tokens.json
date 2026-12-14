@@ -1,0 +1,17 @@
+{
+  "$comment": "Design tokens extracted from the target site during recon. The agent fills this file first; every section is then built from these values only. Swap the values to rebrand the mirror.",
+  "color": {
+    "bg": "#050810",
+    "surface": "#0a1120",
+    "text": "#e8f4ff",
+    "muted": "#8fb3d9",
+    "accent": "#00d4ff",
+    "accent2": "#ff2ea6"
+  },
+  "font": {
+    "display": "system-ui, sans-serif",
+    "body": "system-ui, sans-serif"
+  },
+  "radius": { "card": "16px", "pill": "999px" },
+  "spacing": { "section": "96px", "gutter": "24px" }
+}

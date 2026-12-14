@@ -1,0 +1,9 @@
+---
+description: nex-mirror website mirroring workflow
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repo root — it is the canonical workflow
+(recon → design tokens → section rebuild → visual verification → rebrand).
+Mirror layout and tokens only; never copy the target's text, photos,
+logos or brand assets.
