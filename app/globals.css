@@ -1,18 +1,11 @@
 @import "tailwindcss";
+@import "./tokens.generated.css";
 
-:root {
-  --mirror-bg: #050810;
-  --mirror-surface: #0a1120;
-  --mirror-text: #e8f4ff;
-  --mirror-muted: #8fb3d9;
-  --mirror-accent: #00d4ff;
-  --mirror-accent2: #ff2ea6;
-  --mirror-radius-card: 16px;
-  --mirror-section: 96px;
-}
+/* Token values live in src/tokens/design-tokens.json only.
+   app/tokens.generated.css is generated from it (predev/prebuild). */
 
 body {
   background: var(--mirror-bg);
   color: var(--mirror-text);
-  font-family: system-ui, sans-serif;
+  font-family: var(--mirror-font-body, system-ui, sans-serif);
 }

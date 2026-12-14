@@ -1,0 +1,16 @@
+/* GENERATED from src/tokens/design-tokens.json by scripts/gen-tokens.mjs.
+   Do not edit by hand — edit the token file, then npm run tokens:gen. */
+:root {
+  --mirror-bg: #050810;
+  --mirror-surface: #0a1120;
+  --mirror-text: #e8f4ff;
+  --mirror-muted: #8fb3d9;
+  --mirror-accent: #00d4ff;
+  --mirror-accent2: #ff2ea6;
+  --mirror-font-display: system-ui, sans-serif;
+  --mirror-font-body: system-ui, sans-serif;
+  --mirror-radius-card: 16px;
+  --mirror-radius-pill: 999px;
+  --mirror-section: 96px;
+  --mirror-gutter: 24px;
+}

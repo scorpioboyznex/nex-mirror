@@ -38,9 +38,15 @@ Then tell your agent: *"Mirror https://example.com following AGENTS.md"*
 Every "clone a website with AI" template stops at *"looks close enough,
 trust me."* nex-mirror is built around the part they skip: **proof**.
 
+- 📸 **Built-in recon capture** — `npm run recon -- <url>` shoots the
+  target at 1440px + 375px (full-page with optional Playwright,
+  viewport-only Chromium fallback, honest error when the network
+  refuses — never a fabricated shot).
 - 🔁 **Visual diff loop** — target vs mirror screenshots scored pixel by
-  pixel, per section. Below threshold? The agent fixes the biggest delta
-  and re-shoots. The loop ends at a number, not a vibe.
+  pixel, overall, content-only and per section. A mostly-blank page
+  cannot inflate the score: content-only similarity exposes it. Below
+  threshold? The agent fixes the biggest delta and re-shoots. The loop
+  ends at a number, not a vibe.
 - 🎨 **Design token extraction** — colors, fonts, spacing and radius land
   in one `design-tokens.json`, validated for WCAG AA contrast. Rebrand =
   edit one file.
@@ -60,24 +66,31 @@ regression score**, then **rebrand** it for your client.
 ## 🔁 The visual diff loop
 
 ```bash
-npm run shots -- .mirror/recon/desktop.png .mirror/verify/desktop.png
-# target: 1440x3200
-# mirror: 1440x3188
+npm run recon -- https://example.com          # target shots -> .mirror/recon/
+npm run recon -- http://localhost:3000 --out .mirror/verify
+npm run shots -- .mirror/recon/desktop.png .mirror/verify/desktop.png \
+  --section hero:0:900 --section footer:3000:end
 # similarity: 93.41% over 3188px height (threshold 90%)
+# content-only similarity: 91.02% (content pixels 42.0% of frame)
+# section hero: 95.10% overall, 93.44% content (900px) PASS
 # PASS: mirror is within threshold.
 ```
 
 Zero-dependency PNG decoder + pixel score, exit code 2 below threshold —
-so agents (and CI) can gate on it. Shoot per section: a weak hero cannot
-hide inside a good full-page average.
+so agents (and CI) can gate on it. Per-section ranges (`--section` or a
+`sections.json` config) mean a weak hero cannot hide inside a good
+full-page average, and the content-only score means a mostly-blank page
+cannot inflate its way to PASS.
 
 ## 🎨 Design tokens
 
 `src/tokens/design-tokens.json` is filled during recon, before any section
 is built. `npm run check:tokens` validates shape, hex colors, lengths and
-text/background contrast (WCAG AA ≥ 4.5:1). Every section styles from
-these tokens only — which is why client rebrand mode is a file swap, not
-a rewrite.
+text/background contrast (WCAG AA ≥ 4.5:1). CSS variables are generated
+from the token file automatically (`predev`/`prebuild` →
+`app/tokens.generated.css`) — no hand-mirrored values to drift. Every
+section styles from these tokens only — which is why client rebrand mode
+is a file swap, not a rewrite.
 
 ## 🚀 Quick start
 
